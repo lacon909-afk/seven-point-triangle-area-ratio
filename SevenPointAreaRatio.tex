@@ -1,0 +1,84 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=20mm,bottom=20mm,left=25mm,right=25mm]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{TeX Gyre Pagella}
+\setCJKmainfont[AutoFakeBold=2]{SimSun}
+\setCJKsansfont[AutoFakeBold=2]{Microsoft YaHei}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={平面七点的最大与最小正三角形面积比}}
+\setlength{\parindent}{2em}
+\linespread{1.08}
+\newcommand{\topic}[1]{\subsection*{\sffamily #1}}
+\newcommand{\area}[1]{[#1]}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\sffamily 平面七点的最大与最小正三角形面积比\par}
+\smallskip
+{Erdős--Purdy--Straus 猜想的七点情形}
+\end{center}
+
+\noindent\textbf{定理}\quad
+任意七个不全共线的平面点确定的最大三角形面积，至少是最小正三角形面积的三倍。常数 $3$ 可以取到。
+
+Erdős、Purdy 和 Straus 在 1982 年猜测，$n>5$ 时此比值在所有点集中的最小值为 $\lfloor(n-1)/2\rfloor$，并证明了充分大的情形。本文处理 $n=7$。下文用 $\area{ABC}$ 表示三角形的无向倍面积，$T$ 为点集中最大倍面积。仿射变换保持面积比。假设存在反例，则每个非零的倍面积均严格大于 $T/3$。
+ \href{https://users.renyi.hu/~p_erdos/1982-09.pdf#page=1}{1982 年原文}
+
+杜家堡在 1995 年已证明，无三点共线时，七点的这个面积比严格大于 $4$。Yang 与 Zeng 同年研究把零面积也纳入最小值的七点 Heilbronn 问题。这里证明的统一下界包括存在共线三点的配置，取等构造也含共线点。
+ \href{https://www.cqvip.com/journal/96922X/151316}{杜家堡论文题录}\quad
+ \href{https://doi.org/10.1007/978-1-4613-3557-3_14}{Yang--Zeng 1995}
+
+\topic{1\quad 所有点都在凸包边界}
+
+四点共线时，取一个线外点为共同顶点，用四点的三段相邻线段作底。三个正三角形倍面积之和等于两个端点为底时的倍面积，至多为 $T$，矛盾。若一点严格位于另外三点组成的三角形内部，则它把该三角形分成三个正三角形，同样矛盾。
+
+若点 $P$ 位于凸包内部，从任一凸包极点 $V$ 作扇形三角剖分。$P$ 不能严格位于某个三角形内，所以落在从 $V$ 出发的一条内部对角线上。这给出以 $P$ 为中心方向相反的两个极点。若有三条不同的对跖直线，可把其方向写成 $0\le\alpha<\beta<\gamma<\pi$，选方向 $\alpha,\gamma,\beta+\pi$ 上的三个极点。三条连续角隙均小于 $\pi$，故这三个极点的三角形严格包含 $P$，矛盾。
+
+因此极点只在两条过 $P$ 的相交直线上。若还有一点在两直线之外，根据它位于哪个象限，在两条直线上各取一个反方向的极点，这三个点的三角形也严格包含 $P$。所以所有点都在这两条直线上。每条至多三点，并且共有 $P$，总数至多五。这排除了凸包内部点。
+
+\topic{2\quad 必有一条支撑线含三个点}
+
+设七点都是严格凸的极点。取最大三角形 $ABC$，仿射置 $A=(0,0)$、$B=(1,0)$、$C=(0,1)$，此时 $T=1$。其余四点分布在三条凸包开弧上，至少一条弧有两点。不妨设 $A,P,Q,B$ 依次在弧 $AB$ 上，并写 $P=(p,-a)$、$Q=(q,-b)$，其中 $a,b>0$。最大性给出 $a,b\le1$、$p\ge a$、$q\le1$。例如，$\area{BCP}=|1-p+a|\le1$ 和 $\area{ACQ}=|q|\le1$。
+
+凸边界次序给出两个正倍面积
+\[
+ d_A=\area{APQ}=aq-bp\le a(1-b),\qquad
+ d_B=\area{BPQ}=aq-bp+b-a\le b(1-a).
+\]
+因此 $d_A d_B\le a(1-a)b(1-b)\le1/16$，而二者都严格大于 $1/3$ 会给出 $d_A d_B>1/9$。所以七点并非全部为严格极点。结合所有点都在凸包边界，可知存在一条含三个点的支撑线。
+
+\newpage
+\topic{3\quad 其余四点中也有三个共线}
+
+把支撑线上的三点仿射置为 $A=(0,0),(s,0),B=(1,0)$，其中 $0<s<1$。再缩放纵坐标令 $T=1$。其余四点 $P_i=(x_i,y_i)$ 在上半平面。用支撑线上的两段相邻底边分别与 $P_i$ 作三角形，得 $2/3<y_i\le1$。令
+\[
+ u_i=x_i/y_i,\qquad v_i=1/y_i ,
+ \quad\text{所以}\quad 1\le v_i<3/2.
+\]
+所有 $u_i$ 两两不同。若 $u_i=u_j$，两点在从 $A$ 出发的同一射线上，$\area{BP_iP_j}=|y_i-y_j|<1/3$。若这又是零，则 $P_i=P_j$，故不可能。按 $u_1<u_2<u_3<u_4$ 编号。
+
+对 $i<j<k$，令 $L_{ik}$ 为连接 $(u_i,v_i)$ 和 $(u_k,v_k)$ 的仿射函数。沿从 $A$ 出发的射线 $u=u_j$，原坐标下线段 $P_iP_k$ 的交点高度为 $1/L_{ik}(u_j)$。因此若 $v_j>L_{ik}(u_j)$，$P_j$ 将严格位于三角形 $AP_iP_k$ 内。故 $v_j\le L_{ik}(u_j)$。
+
+令 $L=L_{23}$。上面的不等式给出 $v_1\ge L(u_1)$ 和 $v_4\ge L(u_4)$。若 $L$ 斜率非负，取 $i=4$，否则取 $i=1$，两种情况下都有 $1\le L(u_i)\le v_i<3/2$。将 $P_j$ 的齐次坐标写成 $y_j(u_j,1,v_j)$，行列式展开给出
+\[
+ \area{P_iP_2P_3}=\area{AP_2P_3}\left(1-\frac{L(u_i)}{v_i}\right)<1/3 .
+\]
+反例假设迫使该倍面积为零。于是找到另一组三个共线点，且两组无公共点。一条含三个点的直线若穿过凸包内部，其中点就无法在凸包边界，故第二条直线也是支撑线。
+
+\topic{4\quad 两条三点支撑线的矛盾}
+
+若两支撑线平行，置于 $y=0,1$。沿两条线各自最外端点的间距记为 $L,M$，最大倍面积满足 $L,M\le T$。第七点高度 $y$ 在 $(0,1)$ 内。与每组三点的两段相邻底边作三角形，得到 $Ly>2T/3$ 和 $M(1-y)>2T/3$。相加与 $L,M\le T$ 矛盾。
+
+若两支撑线相交，把它们置为两条正坐标轴，两组的最远端点置为 $(1,0),(0,1)$，最近端点记为 $(a,0),(0,d)$。第七点 $(x,y)$ 的坐标均为正。记 $L=1-a$、$M=1-d$。利用另一条轴上的最远点，知 $L,M\le T$。分别用另一条轴的最近点和第七点配合两段相邻底边，得到
+\[
+ \min\{Ld,Ly,Ma,Mx\}>2T/3 .
+\]
+因此 $a,d,x,y>2/3$。又因 $L,M<1/3$，有 $x,y>2T$。用两条轴的最远端点和 $(x,y)$ 形成的三角形给出 $T\ge x+y-1>1/3$。但 $T\ge x+y-1>4T-1$ 又给出 $T<1/3$，矛盾。
+
+最后，两条平行线上分别放置四个和三个等距点，公差均为一。取两线间距为一，非零倍面积最小为一、最大为三，所以界可取到。
+
+\vspace{0.4em}
+\noindent\textbf{核验范围}\quad
+Lean 验证外侧倍面积乘积、射影坐标余量、两条支撑线的终局不等式及两行整数点构造。凸包和射影坐标的几何论证见正文。检索尚未确认七点情形的最早证明出处。
+\end{document}
